@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>PeopleDesk | Employee Management</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">PD</span><span>PeopleDesk<small>Employee management</small></span></div>
+  <span class="chip">Local learning demo</span>
+</header>
+<main>
+  <p class="eyebrow">WORKFORCE DIRECTORY</p>
+  <h1>Employees</h1>
+  <p class="muted">Manage staff records from one simple dashboard.</p>
+  <div class="metrics">
+    <article><span>Records shown</span><strong id="total">—</strong></article>
+    <article><span>Active</span><strong id="active">—</strong></article>
+    <article><span>On leave</span><strong id="leave">—</strong></article>
+    <article><span>Departments shown</span><strong id="departments">—</strong></article>
+  </div>
+  <section class="card">
+    <div class="section-head"><h2>Employee directory</h2><button id="new-employee">+ Add employee</button></div>
+    <div class="filters">
+      <label class="search">Search employees<input id="search" autocomplete="off" placeholder="Name, email, department or job title"></label>
+      <label>Status<select id="filter"><option value="">All statuses</option><option value="ACTIVE">Active</option><option value="ON_LEAVE">On leave</option><option value="INACTIVE">Inactive</option></select></label>
+    </div>
+    <p id="message" class="notice" role="status" aria-live="polite">Loading records…</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Employee</th><th>Department</th><th>Job title</th><th>Joined</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="employees"></tbody>
+      </table>
+    </div>
+  </section>
+  <p class="footnote">Example records use fictional names and reserved example.test emails. This demo has no authentication. Keep it on your own machine and never enter real employee or sensitive data.</p>
+</main>
+<dialog id="editor">
+  <form id="employee-form">
+    <div class="section-head"><h2 id="form-title">Add employee</h2><button type="button" id="close-editor" class="icon" aria-label="Close editor">✕</button></div>
+    <input type="hidden" id="employee-id">
+    <label>Full name<input required maxlength="100" id="name" placeholder="Aarav Rao"></label>
+    <label>Email<input required type="email" maxlength="180" id="email" placeholder="name@example.test"></label>
+    <div class="form-row">
+      <label>Department<input required maxlength="80" id="department" placeholder="Engineering"></label>
+      <label>Job title<input required maxlength="100" id="jobTitle" placeholder="Software Engineer"></label>
+    </div>
+    <div class="form-row">
+      <label>Joining date<input required type="date" id="joiningDate"></label>
+      <label>Status<select id="status"><option value="ACTIVE">Active</option><option value="ON_LEAVE">On leave</option><option value="INACTIVE">Inactive</option></select></label>
+    </div>
+    <p id="form-error" role="alert" aria-live="assertive"></p>
+    <div class="actions"><button type="button" id="cancel" class="secondary">Cancel</button><button type="submit" id="save">Save employee</button></div>
+  </form>
+</dialog>
+</body>
+</html>
